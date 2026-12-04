@@ -4287,6 +4287,7 @@ bool LLVMToSPIRVBase::isKnownIntrinsic(Intrinsic::ID Id) {
   case Intrinsic::experimental_constrained_fmuladd:
   case Intrinsic::fmuladd:
   case Intrinsic::memset:
+  case Intrinsic::memset_inline:
   case Intrinsic::memcpy:
   case Intrinsic::memcpy_inline:
   case Intrinsic::lifetime_start:
@@ -5315,7 +5316,8 @@ SPIRVValue *LLVMToSPIRVBase::transIntrinsicInst(IntrinsicInst *II,
     assert(VecSize && "Zero Extracts size for vector reduce lowering");
     return nullptr;
   }
-  case Intrinsic::memset: {
+  case Intrinsic::memset:
+  case Intrinsic::memset_inline: {
     // Generally there is no direct mapping of memset to SPIR-V.  But it turns
     // out that memset is emitted by Clang for initialization in default
     // constructors so we need some basic support.  The code below only handles

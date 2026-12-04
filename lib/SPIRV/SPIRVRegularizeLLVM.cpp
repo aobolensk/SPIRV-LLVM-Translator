@@ -110,7 +110,8 @@ void SPIRVRegularizeLLVMBase::lowerIntrinsicToFunction(
   F->setAttributes(Intrinsic->getAttributes());
 
   switch (IntrinsicID) {
-  case Intrinsic::memset: {
+  case Intrinsic::memset:
+  case Intrinsic::memset_inline: {
     auto *MSI = static_cast<MemSetInst *>(Intrinsic);
     Argument *Dest = F->getArg(0);
     Argument *Val = F->getArg(1);
@@ -733,6 +734,7 @@ bool SPIRVRegularizeLLVMBase::regularize() {
             removeFnAttr(Call, Attribute::NoUnwind);
             auto *II = cast<IntrinsicInst>(Call);
             if (II->getIntrinsicID() == Intrinsic::memset ||
+                II->getIntrinsicID() == Intrinsic::memset_inline ||
                 II->getIntrinsicID() == Intrinsic::bswap)
               lowerIntrinsicToFunction(II);
             else if (II->getIntrinsicID() == Intrinsic::fshl ||

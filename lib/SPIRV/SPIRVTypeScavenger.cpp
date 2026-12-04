@@ -497,6 +497,7 @@ bool SPIRVTypeScavenger::typeIntrinsicCall(
       break;
     }
     case Intrinsic::memset:
+    case Intrinsic::memset_inline:
       TypeRules.push_back(TypeRule::pointsTo(CB, 0, Type::getInt8Ty(Ctx)));
       break;
     case Intrinsic::lifetime_start:
